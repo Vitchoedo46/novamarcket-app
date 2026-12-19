@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 export default function Home() {
   const [splash, setSplash] = useState(true);
-  const [mode, setMode] = useState("home");
+  const [mode, setMode] = useState("welcome");
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -26,14 +26,18 @@ export default function Home() {
     <main className="page"><style>{css}</style>
       <div className="waves">
         <div className="brand">🛍️ NovaMarket</div>
-        <h1>{mode === "signup" ? "Crée ton compte" : mode === "login" ? "Bon retour" : "Bienvenue sur NovaMarket"}</h1>
+        <h1>{mode === "signup" ? "Crée ton compte" : mode === "login" ? "Bon retour" : mode === "shop" ? "Nos produits" : "Bienvenue sur NovaMarket"}</h1>
         <p>Acheter et vendre partout dans le monde.</p>
       </div>
 
       <div className="sheet">
-        {mode === "home" && <>
+        {mode === "welcome" && <>
           <button className="btn" onClick={() => setMode("login")}>Se connecter</button>
           <button className="btn light" onClick={() => setMode("signup")}>Créer un compte</button>
+          <p className="link" onClick={() => setMode("shop")}>Continuer sans compte →</p>
+        </>}
+
+        {mode === "shop" && <>
           <h2>Produits</h2>
           {products.map((p,i) => (
             <div key={p.id} className="card" style={{animationDelay:`${i*0.15}s`}}>
@@ -41,18 +45,21 @@ export default function Home() {
               <b>{p.price_cents/100} {p.currency}</b><p>Stock : {p.stock}</p>
             </div>
           ))}
+          <p className="link" onClick={() => setMode("welcome")}>← Retour</p>
         </>}
 
-        {mode !== "home" && <div className="form">
+        {(mode === "login" || mode === "signup") && <div className="form">
           {mode === "signup" && <input placeholder="Nom complet" />}
           <input placeholder="Email" />
           <input type="password" placeholder="Mot de passe" />
           {mode === "signup" && <input type="password" placeholder="Confirmer le mot de passe" />}
-          <button className="btn">{mode === "signup" ? "Créer mon compte" : "Se connecter"}</button>
+          <button className="btn" onClick={() => setMode("shop")}>
+            {mode === "signup" ? "Créer mon compte" : "Se connecter"}
+          </button>
           <p className="link" onClick={() => setMode(mode === "signup" ? "login" : "signup")}>
             {mode === "signup" ? "Déjà un compte ? Se connecter" : "Nouveau ? Créer un compte"}
           </p>
-          <p className="link" onClick={() => setMode("home")}>← Retour</p>
+          <p className="link" onClick={() => setMode("welcome")}>← Retour</p>
         </div>}
       </div>
     </main>
@@ -68,7 +75,7 @@ const css = `
 .logo{color:white;font-size:38px;font-weight:bold;animation:logoIn 1s ease both}
 .page{min-height:100vh;background:white}
 .waves{color:white;padding:28px 22px 90px;background:linear-gradient(135deg,#0b0b5c,#2b3bff,#7b5cff,#ff7ad9,#6ee7ff);background-size:300% 300%;animation:waveMove 7s ease infinite;border-radius:0 0 45% 18%}
-.brand{font-weight:bold}.waves h1{font-size:38px;margin:35px 0 8px}
+.brand{font-weight:bold}.waves h1{font-size:38px;margin:35px 0 8px;color:white}
 .sheet{background:white;margin:-55px 16px 20px;padding:22px;border-radius:28px;box-shadow:0 15px 40px rgba(0,0,0,.15);animation:slideUp .7s ease both}
 .btn{width:100%;padding:16px;border:0;border-radius:14px;background:#2b3bff;color:white;font-size:17px;margin:8px 0;cursor:pointer}
 .btn.light{background:#eef0ff;color:#2b3bff}
