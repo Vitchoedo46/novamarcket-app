@@ -1,14 +1,14 @@
+import './globals.css';
+
 export const metadata = {
-  title: "NovaMarket",
-  description: "Achetez et vendez au Bénin",
+  title: 'NovaMarket',
+  description: 'Bienvenue sur NovaMarket',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
-      <body style={{ margin: 0, fontFamily: "Arial, sans-serif" }}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
