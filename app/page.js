@@ -1,41 +1,79 @@
-export default async function Home() {
-  const res = await fetch(
-    "https://cxmvtgjelcrocidlupmc.supabase.co/rest/v1/products?select=*&status=eq.published",
-    {
+"use client";
+import { useEffect, useState } from "react";
+
+export default function Home() {
+  const [splash, setSplash] = useState(true);
+  const [mode, setMode] = useState("home");
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    setTimeout(() => setSplash(false), 2200);
+    fetch("https://cxmvtgjelcrocidlupmc.supabase.co/rest/v1/products?select=*&status=eq.published", {
       headers: {
         apikey: "sb_publishable_PA_X9j9McG6DsCL4Rr5Bqg_5jiPhGgr",
         Authorization: "Bearer sb_publishable_PA_X9j9McG6DsCL4Rr5Bqg_5jiPhGgr",
       },
-      cache: "no-store",
-    }
+    }).then(r => r.json()).then(d => Array.isArray(d) && setProducts(d));
+  }, []);
+
+  if (splash) return (
+    <main className="splash"><style>{css}</style>
+      <div className="logo">🛍️ NovaMarket</div>
+    </main>
   );
-  const products = await res.json();
 
   return (
-    <main style={{ padding: 20, fontFamily: "sans-serif" }}>
-      <style>{`
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        .title { font-size: 42px; background: linear-gradient(90deg,#ff6a00,#ee0979,#6a11cb,#2575fc); background-size: 300% 300%; -webkit-background-clip: text; color: transparent; animation: gradient 5s ease infinite, float 3s ease-in-out infinite; }
-        .card { border: 1px solid #ddd; border-radius: 16px; padding: 16px; margin-bottom: 12px; animation: fadeUp .7s ease both; transition: transform .3s, box-shadow .3s; }
-        .card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
-      `}</style>
-      <h1 className="title">Bienvenue sur NovaMarket</h1>
-      <p>La marketplace pour acheter et vendre partout dans le monde.</p>
-      <h2>Produits</h2>
-      {Array.isArray(products) && products.length > 0 ? (
-        products.map((p, i) => (
-          <div key={p.id} className="card" style={{ animationDelay: `${i * 0.15}s` }}>
-            <h3>{p.name}</h3>
-            <p>{p.description}</p>
-            <p><b>{p.price_cents / 100} {p.currency}</b></p>
-            <p>Stock : {p.stock}</p>
-          </div>
-        ))
-      ) : (
-        <p>Aucun produit pour le moment.</p>
-      )}
+    <main className="page"><style>{css}</style>
+      <div className="waves">
+        <div className="brand">🛍️ NovaMarket</div>
+        <h1>{mode === "signup" ? "Crée ton compte" : mode === "login" ? "Bon retour" : "Bienvenue sur NovaMarket"}</h1>
+        <p>Acheter et vendre partout dans le monde.</p>
+      </div>
+
+      <div className="sheet">
+        {mode === "home" && <>
+          <button className="btn" onClick={() => setMode("login")}>Se connecter</button>
+          <button className="btn light" onClick={() => setMode("signup")}>Créer un compte</button>
+          <h2>Produits</h2>
+          {products.map((p,i) => (
+            <div key={p.id} className="card" style={{animationDelay:`${i*0.15}s`}}>
+              <h3>{p.name}</h3><p>{p.description}</p>
+              <b>{p.price_cents/100} {p.currency}</b><p>Stock : {p.stock}</p>
+            </div>
+          ))}
+        </>}
+
+        {mode !== "home" && <div className="form">
+          {mode === "signup" && <input placeholder="Nom complet" />}
+          <input placeholder="Email" />
+          <input type="password" placeholder="Mot de passe" />
+          {mode === "signup" && <input type="password" placeholder="Confirmer le mot de passe" />}
+          <button className="btn">{mode === "signup" ? "Créer mon compte" : "Se connecter"}</button>
+          <p className="link" onClick={() => setMode(mode === "signup" ? "login" : "signup")}>
+            {mode === "signup" ? "Déjà un compte ? Se connecter" : "Nouveau ? Créer un compte"}
+          </p>
+          <p className="link" onClick={() => setMode("home")}>← Retour</p>
+        </div>}
+      </div>
     </main>
   );
 }
+
+const css = `
+*{box-sizing:border-box} body{margin:0;font-family:sans-serif}
+@keyframes logoIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes waveMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes slideUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:translateY(0)}}
+.splash{height:100vh;background:#2b3bff;display:flex;align-items:center;justify-content:center}
+.logo{color:white;font-size:38px;font-weight:bold;animation:logoIn 1s ease both}
+.page{min-height:100vh;background:white}
+.waves{color:white;padding:28px 22px 90px;background:linear-gradient(135deg,#0b0b5c,#2b3bff,#7b5cff,#ff7ad9,#6ee7ff);background-size:300% 300%;animation:waveMove 7s ease infinite;border-radius:0 0 45% 18%}
+.brand{font-weight:bold}.waves h1{font-size:38px;margin:35px 0 8px}
+.sheet{background:white;margin:-55px 16px 20px;padding:22px;border-radius:28px;box-shadow:0 15px 40px rgba(0,0,0,.15);animation:slideUp .7s ease both}
+.btn{width:100%;padding:16px;border:0;border-radius:14px;background:#2b3bff;color:white;font-size:17px;margin:8px 0;cursor:pointer}
+.btn.light{background:#eef0ff;color:#2b3bff}
+.card{border:1px solid #eee;border-radius:16px;padding:16px;margin:12px 0;animation:slideUp .7s ease both}
+.form{animation:slideUp .5s ease both}
+input{width:100%;padding:15px;margin:8px 0;border:0;border-bottom:1px solid #ddd;font-size:16px;outline:none}
+.link{text-align:center;color:#2b3bff;cursor:pointer}
+`;
