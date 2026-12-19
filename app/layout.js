@@ -1,4 +1,5 @@
 import './globals.css';
+import InstallButton from './InstallButton';
 
 export const metadata = {
   title: 'NovaMarket',
@@ -20,7 +21,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>
+        {children}
+        <InstallButton />
+      </body>
     </html>
   );
 }
