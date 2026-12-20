@@ -65,7 +65,7 @@ export default function Home() {
     const u = d.user || { email: f.email };
     localStorage.setItem("nm_user", JSON.stringify(u));
     localStorage.setItem("nm_token", d.access_token || "");
-    setUser(u); setMsg(""); setMode("shop");
+    setUser(u); setMsg(""); Windows.location.href = "/dashboard.html";
   }
 
   async function forgot() {
