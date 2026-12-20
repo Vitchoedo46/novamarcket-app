@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaMarket — Vendeur</title><style>
+*{margin:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#f6f1e7;color:#1c2420;padding:18px 16px 110px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:22px}.logo span{color:#e86a17}
+.avatar{width:42px;height:42px;border-radius:50%;background:#12352a;color:#fff;display:grid;place-items:center;font-weight:700}
+h1{font-size:28px;line-height:1.15;margin:22px 0 6px;max-width:320px}
+.sub{color:#6b716c;font-size:14px}
+.search{margin:18px 0;background:#fff;border:1px solid #e5ddcb;border-radius:16px;padding:14px;color:#8a8f8a}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.cat{border:1px solid #ddd2bd;background:#fff;padding:9px 16px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.cat.on{background:#12352a;color:#fff;border-color:#12352a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.card{background:#fff;border:1px solid #e8e0cf;border-radius:20px;padding:14px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.emoji{font-size:42px;background:#fbf6ea;border-radius:14px;padding:18px 0;text-align:center}
+.card h3{font-size:15px;margin:12px 0 4px}.shop{font-size:12px;color:#8a8f8a}
+.price{font-weight:800;margin-top:10px}.add{float:right;background:#e86a17;color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.panel{margin-top:16px;background:#12352a;color:#f6f1e7;border-radius:22px;padding:18px}
+.bars{display:flex;align-items:end;gap:8px;height:90px;margin-top:16px}
+.bar{flex:1;background:#e8a33d;border-radius:6px 6px 0 0;height:0}
+.days{display:flex;gap:8px;font-size:11px;opacity:.7;margin-top:6px}.days span{flex:1;text-align:center}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#101613;border-radius:999px;padding:6px;display:flex;z-index:9}
+nav button{position:relative;z-index:2;background:none;border:0;color:#cfd4cf;padding:11px 18px;border-radius:999px;font-size:14px;cursor:pointer}
+nav button.on{color:#101613;font-weight:700}
+#pill{position:absolute;top:6px;left:6px;height:calc(100% - 12px);background:#f6f1e7;border-radius:999px;z-index:1}
+#toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-80px);background:#101613;color:#fff;padding:12px 18px;border-radius:999px;transition:.35s;z-index:10}
+</style></head><body>
+<div class="top"><div class="logo">Nova<span>Market</span></div><div class="avatar">S</div></div>
+<h1>Bonsoir Sonagnon, voici ta boutique.</h1>
+<p class="sub">Abomey-Calavi · <b id="count">0</b> article au panier</p>
+<div class="search">🔍 Rechercher un produit, une boutique…</div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div class="panel"><b>Ventes de la semaine</b><div class="bars" id="bars"></div>
+<div class="days"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div></div>
+<div id="toast">Ajouté au panier ✓</div>
+<nav id="nav"><div id="pill"></div>
+<button class="on">Accueil</button><button>Commandes</button><button>Boutique</button><button>Compte</button></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const produits=[
+["🍅","Tomates fraîches","Marché de Calavi","1 500 F","Alimentation"],
+["👟","Sneakers blanches","Style BJ","18 000 F","Mode"],
+["📱","Coque iPhone 13","Tech Zone","3 500 F","Tech"],
+["🧴","Huile de coco","Beauté Nature","2 500 F","Beauté"],
+["🍚","Riz parfumé 5kg","Super U Calavi","4 800 F","Alimentation"],
+["🎧","Écouteurs Bluetooth","Tech Zone","7 500 F","Tech"]];
+const cats=["Tout","Alimentation","Mode","Tech","Beauté"];
+let panier=0;
+function afficher(c="Tout"){
+ grid.innerHTML=produits.filter(p=>c=="Tout"||p[4]==c).map(p=>`
+ <div class="card"><div class="emoji">${p[0]}</div><h3>${p[1]}</h3>
+ <div class="shop">${p[2]}</div><div class="price">${p[3]}
+ <button class="add" onclick="ajouter()">+</button></div></div>`).join("");
+ gsap.from(".card",{y
