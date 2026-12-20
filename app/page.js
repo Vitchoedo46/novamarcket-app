@@ -18,7 +18,7 @@ export default function Home() {
   useEffect(() => {
     setTimeout(() => setSplash(false), 2000);
     const saved = localStorage.getItem("nm_user");
-    if (saved) { setUser(JSON.parse(saved)); setMode("shop"); }
+    if (saved) { setUser(JSON.parse(saved)); if(!window.location.search.includes("boutique")){ window.location.href = "/dashboard.html"; } else { setMode("shop"); } }
     fetch(SUPA + "/rest/v1/products?select=*&status=eq.published", {
       headers: { apikey: KEY, Authorization: "Bearer " + KEY },
     }).then(r => r.json()).then(d => Array.isArray(d) && setProducts(d));
