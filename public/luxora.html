@@ -16,4 +16,67 @@ svg{width:100%;overflow:visible;filter:drop-shadow(0 40px 60px rgba(0,0,0,.8))}
 .caption{position:absolute;bottom:9vh;width:100%;text-align:center;padding:0 24px;z-index:3}
 .caption h2{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;letter-spacing:.08em}
 .caption p{opacity:.75;font-weight:300;margin-top:6px;font-size:15px}
-.btn{display:inline-block;margin-top:18
+.btn{display:inline-block;margin-top:18px;padding:14px 34px;border:1px solid #d4af37;color:#d4af37;text-decoration:none;letter-spacing:.25em;font-size:12px;border-radius:999px;opacity:0}
+.hint{position:absolute;bottom:3vh;width:100%;text-align:center;font-size:11px;letter-spacing:.3em;opacity:.5}
+.end{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.end h2{font-family:"Cormorant Garamond",serif;font-size:42px;color:#d4af37}
+</style>
+</head>
+<body>
+<section class="stage" id="stage">
+<div class="glow" id="glow"></div>
+<h1>LUXORA</h1>
+<div class="watch" id="watch">
+<svg viewBox="0 0 300 520">
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f6e27a"/><stop offset=".5" stop-color="#b8860b"/><stop offset="1" stop-color="#f6e27a"/>
+</linearGradient>
+<radialGradient id="dial" cx=".4" cy=".35" r=".9">
+<stop offset="0" stop-color="#2b2b30"/><stop offset="1" stop-color="#0a0a0c"/>
+</radialGradient>
+</defs>
+<g id="strapTop"><rect x="118" y="0" width="64" height="150" rx="14" fill="#17130c" stroke="url(#gold)" stroke-width="2"/></g>
+<g id="strapBottom"><rect x="118" y="370" width="64" height="150" rx="14" fill="#17130c" stroke="url(#gold)" stroke-width="2"/></g>
+<g id="case"><circle cx="150" cy="260" r="118" fill="none" stroke="url(#gold)" stroke-width="16"/><rect x="266" y="248" width="18" height="24" rx="5" fill="url(#gold)"/></g>
+<g id="dialG"><circle cx="150" cy="260" r="104" fill="url(#dial)"/>
+<g stroke="#d4af37" stroke-width="3">
+<line x1="150" y1="168" x2="150" y2="184"/><line x1="150" y1="336" x2="150" y2="352"/>
+<line x1="58" y1="260" x2="74" y2="260"/><line x1="226" y1="260" x2="242" y2="260"/>
+</g>
+<text x="150" y="222" text-anchor="middle" fill="#d4af37" font-size="15" letter-spacing="4" font-family="serif">LUXORA</text></g>
+<g id="hands"><line x1="150" y1="260" x2="150" y2="196" stroke="#f3e9d2" stroke-width="6" stroke-linecap="round"/>
+<line x1="150" y1="260" x2="204" y2="282" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<circle cx="150" cy="260" r="8" fill="url(#gold)"/></g>
+<g id="glass"><circle cx="150" cy="260" r="104" fill="rgba(255,255,255,.07)"/>
+<ellipse cx="112" cy="205" rx="52" ry="26" fill="rgba(255,255,255,.13)" transform="rotate(-32 112 205)"/></g>
+</svg>
+</div>
+<div class="caption"><h2 id="capTitle">L'Aurore</h2><p id="capText">Faites défiler, la montre se révèle.</p>
+<a class="btn" id="cta" href="/?boutique=1">DÉCOUVRIR</a></div>
+<div class="hint">DÉFILER</div>
+</section>
+<section class="end"><h2>Collection Héritage</h2><p>La suite arrive ici : les collections animées, branchées sur tes vrais produits.</p></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const cap=(t,p)=>({onStart:()=>{capTitle.textContent=t;capText.textContent=p}});
+const tl=gsap.timeline({scrollTrigger:{trigger:"#stage",start:"top top",end:"+=3200",scrub:1,pin:true}});
+tl.from("#watch",{y:160,opacity:0,rotate:-8,scale:.85,duration:1,ease:"power2.out"})
+  .to("#watch",{rotateY:38,rotate:-4,x:-40,duration:1,...cap("Rotation","Le boîtier capte la lumière, angle après angle.")})
+  .to("#watch",{rotateY:-30,x:40,scale:1.08,duration:1,...cap("Profondeur","Chaque détail prend sa place dans l'espace.")})
+  .to("#strapTop",{y:-120,opacity:.25,duration:1,...cap("Démontage","Bracelet, boîtier, cadran, verre : tout se sépare.")},"split")
+  .to("#strapBottom",{y:120,opacity:.25,duration:1},"split")
+  .to("#case",{scale:1.14,transformOrigin:"150px 260px",duration:1},"split")
+  .to("#dialG",{scale:.86,transformOrigin:"150px 260px",duration:1},"split")
+  .to("#hands",{y:-46,opacity:.9,duration:1},"split")
+  .to("#glass",{y:-96,x:60,opacity:.5,duration:1},"split")
+  .to(["#strapTop","#strapBottom","#case","#dialG","#hands","#glass"],{y:0,x:0,scale:1,opacity:1,duration:1.2,ease:"power2.inOut",...cap("Recomposition","Les composants reviennent, au dixième de millimètre.")})
+  .to("#watch",{rotateY:0,rotate:0,x:0,scale:1.12,duration:1,...cap("L'Aurore","Or champagne, mouvement automatique, 41 mm.")})
+  .to("#cta",{opacity:1,duration:.5})
+  .to("#glow",{scale:1.5,opacity:.9,duration:1},"<");
+gsap.to("#watch",{y:-12,duration:2.4,yoyo:true,repeat:-1,ease:"sine.inOut"});
+</script>
+</body>
+</html>
