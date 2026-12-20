@@ -4,11 +4,15 @@ import InstallButton from './InstallButton';
 export const metadata = {
   title: 'NovaMarket',
   description: 'Bienvenue sur NovaMarket',
-  manifest: '/manifest.webmanifest',
+  manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     title: 'NovaMarket',
     statusBarStyle: 'default',
+  },
+  icons: {
+    icon: '/icon-192.png',
+    apple: '/icon-192.png',
   },
 };
 
@@ -24,6 +28,17 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <InstallButton />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                  navigator.serviceWorker.register('/sw.js');
+                });
+              }
+            `,
+          }}
+        />
       </body>
     </html>
   );
