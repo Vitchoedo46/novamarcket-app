@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUXORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;color:#f3e9d2;font-family:Inter,sans-serif;overflow-x:hidden}
+.stage{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#2a2113 0%,#050505 65%)}
+.glow{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.35),transparent 65%);filter:blur(20px)}
+h1{position:absolute;top:6vh;width:100%;text-align:center;font-family:"Cormorant Garamond",serif;font-size:13vw;letter-spacing:.35em;color:rgba(212,175,55,.14);font-weight:600}
+.watch{width:min(78vw,380px);perspective:1000px;z-index:2}
+svg{width:100%;overflow:visible;filter:drop-shadow(0 40px 60px rgba(0,0,0,.8))}
+.caption{position:absolute;bottom:9vh;width:100%;text-align:center;padding:0 24px;z-index:3}
+.caption h2{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;letter-spacing:.08em}
+.caption p{opacity:.75;font-weight:300;margin-top:6px;font-size:15px}
+.btn{display:inline-block;margin-top:18
