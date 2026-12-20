@@ -1,58 +1,81 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NovaMarket — Vendeur</title><style>
+<title>NovaMarket</title><style>
 *{margin:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:#f6f1e7;color:#1c2420;padding:18px 16px 110px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:22px}.logo span{color:#e86a17}
-.avatar{width:42px;height:42px;border-radius:50%;background:#12352a;color:#fff;display:grid;place-items:center;font-weight:700}
-h1{font-size:28px;line-height:1.15;margin:22px 0 6px;max-width:320px}
-.sub{color:#6b716c;font-size:14px}
-.search{margin:18px 0;background:#fff;border:1px solid #e5ddcb;border-radius:16px;padding:14px;color:#8a8f8a}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.cat{border:1px solid #ddd2bd;background:#fff;padding:9px 16px;border-radius:999px;white-space:nowrap;cursor:pointer}
-.cat.on{background:#12352a;color:#fff;border-color:#12352a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.card{background:#fff;border:1px solid #e8e0cf;border-radius:20px;padding:14px;transition:.25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
-.emoji{font-size:42px;background:#fbf6ea;border-radius:14px;padding:18px 0;text-align:center}
-.card h3{font-size:15px;margin:12px 0 4px}.shop{font-size:12px;color:#8a8f8a}
-.price{font-weight:800;margin-top:10px}.add{float:right;background:#e86a17;color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
-.panel{margin-top:16px;background:#12352a;color:#f6f1e7;border-radius:22px;padding:18px}
-.bars{display:flex;align-items:end;gap:8px;height:90px;margin-top:16px}
-.bar{flex:1;background:#e8a33d;border-radius:6px 6px 0 0;height:0}
-.days{display:flex;gap:8px;font-size:11px;opacity:.7;margin-top:6px}.days span{flex:1;text-align:center}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#101613;border-radius:999px;padding:6px;display:flex;z-index:9}
-nav button{position:relative;z-index:2;background:none;border:0;color:#cfd4cf;padding:11px 18px;border-radius:999px;font-size:14px;cursor:pointer}
-nav button.on{color:#101613;font-weight:700}
-#pill{position:absolute;top:6px;left:6px;height:calc(100% - 12px);background:#f6f1e7;border-radius:999px;z-index:1}
-#toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-80px);background:#101613;color:#fff;padding:12px 18px;border-radius:999px;transition:.35s;z-index:10}
+body{background:#f4f1e8;color:#17211c;overflow-x:hidden}
+.hero{background:radial-gradient(700px 400px at 50% 0%,#1d4a38,#07120e 70%);color:#f2efe6;padding:18px 16px 0;text-align:center;overflow:hidden}
+.nav{max-width:680px;margin:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px;display:flex;align-items:center;gap:4px}
+.logo{font-weight:800;padding:8px 12px}.logo span{color:#ff7a1a}
+.nav a{color:#d8ddd8;text-decoration:none;font-size:13px;padding:9px 11px;border-radius:999px}
+.nav a.on{background:#f2efe6;color:#101613;font-weight:700}
+.cta{margin-left:auto;background:#ff7a1a;color:#fff!important;font-weight:700}
+.badge{display:inline-block;margin-top:44px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 14px;font-size:12px;color:#cfd8d1}
+h1{font-size:52px;line-height:.98;letter-spacing:-2px;margin:20px auto 16px;max-width:620px}
+h1 em{font-family:Georgia,serif;font-weight:400;color:#ffb26b}
+.hero p{color:#b9c4bc;max-width:430px;margin:auto;line-height:1.55;font-size:15px}
+.btns{margin:24px 0 34px}.btns a{display:inline-block;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
+.white{background:#f2efe6;color:#101613}.ghost{border:1px solid rgba(255,255,255,.25);color:#fff;margin-left:8px}
+.phone{width:290px;margin:auto;background:#0d1712;border:1px solid rgba(255,255,255,.18);border-bottom:0;border-radius:38px 38px 0 0;padding:14px 14px 0;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(8px)}
+.screen{background:#f7f3ea;color:#17211c;border-radius:28px 28px 0 0;padding:18px;text-align:left;min-height:330px}
+.screen small{color:#7a8078}.screen h2{font-size:24px;margin:4px 0 14px}
+.money{background:#12352a;color:#fff;border-radius:18px;padding:16px}
+.money b{font-size:28px}.money span{display:block;opacity:.7;font-size:12px;margin-bottom:5px}
+.row{display:flex;gap:10px;margin-top:10px}
+.mini{flex:1;background:#fff;border:1px solid #e7dfcf;border-radius:16px;padding:13px}
+.mini b{font-size:20px}.mini span{display:block;font-size:11px;color:#7a8078;margin-top:3px}
+.order{display:flex;justify-content:space-between;background:#fff;border:1px solid #e7dfcf;border-radius:14px;padding:12px;margin-top:10px;font-size:13px}
+section{padding:52px 16px;max-width:1050px;margin:auto}
+.kicker{color:#e86a17;font-weight:800;font-size:12px;letter-spacing:.14em}
+section h2{font-size:36px;letter-spacing:-1px;margin:10px 0 8px}
+.lead{color:#6d746e;line-height:1.55;max-width:520px}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:24px 0 16px;padding-bottom:4px}
+.cat{border:1px solid #ddd2bd;background:#fff;padding:10px 17px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.cat.on{background:#17211c;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border:1px solid #e7dfcf;border-radius:22px;padding:14px;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.09)}
+.pic{font-size:52px;text-align:center;background:#fbf5e8;border-radius:16px;padding:24px 0}
+.card h3{font-size:15px;margin:13px 0 4px}.shop{font-size:12px;color:#8a8f8a}
+.price{font-weight:800;margin-top:11px}.add{float:right;border:0;background:#ff7a1a;color:#fff;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.dash{background:#eef0ea;border-radius:28px;padding:18px;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#fff;border-radius:20px;padding:18px}.stat.dark{background:#17211c;color:#fff}
+.stat span{font-size:12px;opacity:.65}.stat b{display:block;font-size:30px;margin-top:7px}
+.bars{display:flex;align-items:end;gap:8px;height:110px;margin-top:18px}
+.bar{flex:1;background:#ff7a1a;border-radius:7px 7px 0 0;animation:up 1s ease both}
+@keyframes up{from{height:0}}
+footer{background:#07120e;color:#aeb8b0;text-align:center;padding:36px 16px;font-size:13px}
+#toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-90px);background:#101613;color:#fff;padding:13px 19px;border-radius:999px;transition:.35s;z-index:9;font-size:14px}
+@media(min-width:760px){h1{font-size:82px}.grid{grid-template-columns:repeat(4,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.nav a{font-size:14px;padding:10px 16px}}
 </style></head><body>
-<div class="top"><div class="logo">Nova<span>Market</span></div><div class="avatar">S</div></div>
-<h1>Bonsoir Sonagnon, voici ta boutique.</h1>
-<p class="sub">Abomey-Calavi · <b id="count">0</b> article au panier</p>
-<div class="search">🔍 Rechercher un produit, une boutique…</div>
-<div class="cats" id="cats"></div>
-<div class="grid" id="grid"></div>
-<div class="panel"><b>Ventes de la semaine</b><div class="bars" id="bars"></div>
-<div class="days"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div></div>
-<div id="toast">Ajouté au panier ✓</div>
-<nav id="nav"><div id="pill"></div>
-<button class="on">Accueil</button><button>Commandes</button><button>Boutique</button><button>Compte</button></nav>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script>
-const produits=[
-["🍅","Tomates fraîches","Marché de Calavi","1 500 F","Alimentation"],
-["👟","Sneakers blanches","Style BJ","18 000 F","Mode"],
-["📱","Coque iPhone 13","Tech Zone","3 500 F","Tech"],
-["🧴","Huile de coco","Beauté Nature","2 500 F","Beauté"],
-["🍚","Riz parfumé 5kg","Super U Calavi","4 800 F","Alimentation"],
-["🎧","Écouteurs Bluetooth","Tech Zone","7 500 F","Tech"]];
-const cats=["Tout","Alimentation","Mode","Tech","Beauté"];
-let panier=0;
-function afficher(c="Tout"){
- grid.innerHTML=produits.filter(p=>c=="Tout"||p[4]==c).map(p=>`
- <div class="card"><div class="emoji">${p[0]}</div><h3>${p[1]}</h3>
- <div class="shop">${p[2]}</div><div class="price">${p[3]}
- <button class="add" onclick="ajouter()">+</button></div></div>`).join("");
- gsap.from(".card",{y
+<header class="hero">
+<div class="nav"><div class="logo">Nova<span>Market</span></div>
+<a class="on" href="#">Accueil</a><a href="#produits">Produits</a><a href="#vendeur">Vendeur</a>
+<a class="cta" href="#produits">Acheter</a></div>
+<div class="badge">● Marketplace du Bénin</div>
+<h1>Vends. Livre.<br><em>Encaisse.</em></h1>
+<p>Ta boutique en ligne, tes commandes et tes paiements Mobile Money, au même endroit. Sans te déplacer au marché.</p>
+<div class="btns"><a class="white" href="#vendeur">Ouvrir ma boutique</a><a class="ghost" href="#produits">Voir les produits</a></div>
+<div class="phone"><div class="screen">
+<small>Bonsoir,</small><h2>Sonagnon 👋</h2>
+<div class="money"><span>Revenus du mois</span><b>248 500 F</b></div>
+<div class="row"><div class="mini"><b>37</b><span>Commandes</span></div>
+<div class="mini"><b>12</b><span>Produits actifs</span></div></div>
+<div class="order"><span>🍅 Tomates fraîches</span><b>1 500 F</b></div>
+<div class="order"><span>👟 Sneakers blanches</span><b>18 000 F</b></div>
+<div class="order"><span>🎧 Écouteurs</span><b>7 500 F</b></div>
+</div></div></header>
+
+<section id="produits"><div class="kicker">LE MARCHÉ</div>
+<h2>Qu'est-ce qu'on te livre aujourd'hui ?</h2>
+<p class="lead">Des vendeurs d'Abomey-Calavi et de Cotonou, payés en Mobile Money à la livraison.</p>
+<div class="cats" id="cats">
+<button class="cat on">Tout</button><button class="cat">Alimentation</button>
+<button class="cat">Mode</button><button class="cat">Tech</button><button class="cat">Beauté</button></div>
+<div class="grid" id="grid"></div></section>
+
+<section id="vendeur"><div class="kicker">ESPACE VENDEUR</div>
+<h2>Ton activité, en un coup d'œil.</h2>
+<p class="lead">Pas de chiffres compliqués : ce que tu as vendu, ce qui attend, ce qui arrive.</p>
+<div class="dash"><div class="stats">
+<div class="
