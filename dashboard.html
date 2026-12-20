@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaMarket - Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f7fb;color:#17172e}
+.app{display:flex;min-height:100vh}
+.sidebar{width:240px;background:#fff;padding:24px 18px;position:fixed;inset:0 auto 0 0}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;margin-bottom:34px}
+.logo-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:grid;place-items:center;color:#fff;font-size:22px}
+.logo span{background:linear-gradient(90deg,#7c3aed,#2563eb);-webkit-background-clip:text;color:transparent}
+.menu a{display:flex;gap:12px;padding:13px 14px;margin:5px 0;border-radius:14px;color:#555;text-decoration:none;font-weight:600}
+.menu a.active,.menu a:hover{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff}
+.main{flex:1;margin-left:240px;padding:26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.search{flex:1;max-width:480px;background:#fff;border-radius:16px;padding:14px 18px;color:#999;box-shadow:0 8px 25px #0000000d}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;display:grid;place-items:center;font-weight:800}
+h1{font-size:28px;margin-bottom:6px}.sub{color:#777;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 30px #0000000d}
+.card small{color:#888}.card h2{margin:8px 0;font-size:26px}.up{color:#16a34a;font-weight:700}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.bars{display:flex;align-items:end;gap:12px;height:180px;margin-top:20px}
+.bar{flex:1;border-radius:12px 12px 4px 4px;background:linear-gradient(#7c3aed,#2563eb)}
+.item{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eee}
+.badge{background:#ede9fe;color:#7c3aed;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.bottom{display:none}
+@media(max-width:800px){
+.sidebar{display:none}.main{margin:0;padding:18px 16px 95px}
+.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}
+h1{font-size:23px}.search{display:none}
+.bottom{display:flex;position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border-radius:24px;padding:12px;justify-content:space-around;box-shadow:0 15px 40px #0003;z-index:10}
+.bottom a{text-decoration:none;color:#777;font-size:11px;text-align:center;font-weight:700}
+.bottom a.active{color:#7c3aed}.bottom div{font-size:21px}
+.mobile-logo{display:flex!important}
+}
+.mobile-logo{display:none;align-items:center;gap:9px;font-weight:800;font-size:19px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo"><div class="logo-icon">🛍️</div><span>NovaMarket</span></div>
+<nav class="menu">
+<a class="active" href="#">🏠 Dashboard</a><a href="#">📦 Mes produits</a>
+<a href="#">🛒 Commandes</a><a href="#">📊 Statistiques</a>
+<a href="#">💬 Messages</a><a href="#">⚙️ Paramètres</a>
+</nav></aside>
+
+<main class="main">
+<div class="top">
+<div class="mobile-logo"><div class="logo-icon">🛍️</div><span>NovaMarket</span></div>
+<div class="search">🔍 Rechercher un produit, une commande...</div>
+<div class="avatar">S</div></div>
+
+<h1>Bonjour, Sonagnon 👋</h1>
+<p class="sub">Voici l'activité de ta boutique aujourd'hui.</p>
+
+<section class="cards">
+<div class="card"><small>Ventes du mois</small><h2>245 000 FCFA</h2><span class="up">↑ 18%</span></div>
+<div class="card"><small>Commandes</small><h2>128</h2><span class="up">↑ 12%</span></div>
+<div class="card"><small>Produits actifs</small><h2>46</h2><span class="up">↑ 5</span></div>
+<div class="card"><small>En attente</small><h2>9</h2><span class="badge">À traiter</span></div>
+</section>
+
+<section class="grid">
+<div class="card"><h3>📈 Statistiques des ventes</h3>
+<div class="bars">
+<div class="bar" style="height:35%"></div><div class="bar" style="height:55%"></div>
+<div class="bar" style="height:45%"></div><div class="bar" style="height:75%"></div>
+<div class="bar" style="height:65%"></div><div class="bar" style="height:95%"></div>
+<div class="bar" style="height:85%"></div></div></div>
+
+<div class="card"><h3>🛒 Commandes récentes</h3>
+<div class="item"><span>Écouteurs Bluetooth</span><b>8 500 F</b></div>
+<div class="item"><span>Montre connectée</span><b>15 000 F</b></div>
+<div class="item"><span>Sac à dos</span><b>12 000 F</b></div>
+<div class="item"><span>Chaussures</span><b>18 500 F</b></div>
+</div></section>
+</main></div>
+
+<nav class="bottom">
+<a class="active" href="#"><div>🏠</div>Accueil</a>
+<a href="#"><div>📦</div>Produits</a><a href="#"><div>🛒</div>Commandes</a>
+<a href="#"><div>💬</div>Messages</a><a href="#"><div>👤</div>Profil</a>
+</nav>
+</body></html>
