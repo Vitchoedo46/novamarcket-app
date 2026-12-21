@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 const SUPA = "https://cxmvtgjelcrocidlupmc.supabase.co";
 const KEY = "sb_publishable_PA_X9j9McG6DsCL4Rr5Bqg_5jiPhGgr";
 const headers = { apikey: KEY, "Content-Type": "application/json" };
+const EASE = [0.22, 1, 0.36, 1];
 
 export default function Home() {
   const [splash, setSplash] = useState(true);
@@ -14,6 +16,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [f, setF] = useState({ first: "", last: "", email: "", pass: "", pass2: "", code: "" });
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     setTimeout(() => setSplash(false), 2000);
@@ -65,7 +68,7 @@ export default function Home() {
     const u = d.user || { email: f.email };
     localStorage.setItem("nm_user", JSON.stringify(u));
     localStorage.setItem("nm_token", d.access_token || "");
-    setUser(u); setMsg(""); Windows.location.href = "/dashboard.html";
+    setUser(u); setMsg(""); window.location.href = "/dashboard.html";
   }
 
   async function forgot() {
@@ -81,20 +84,51 @@ export default function Home() {
     setUser(null); setMode("welcome");
   }
 
-  if (splash) return <main className="splash"><style>{css}</style><div className="logo">🛍️ NovaMarket</div></main>;
+  if (splash) return (
+    <main className="splash"><style>{css}</style>
+      <motion.div className="logo"
+        initial={reduce ? {opacity:0} : {opacity:0, scale:.6, filter:"blur(12px)"}}
+        animate={{opacity:1, scale:1, filter:"blur(0px)"}}
+        transition={{duration:1, ease:EASE}}>
+        🛍️ NovaMarket
+      </motion.div>
+    </main>
+  );
 
   const titles = { welcome: "Bienvenue sur NovaMarket", login: "Bon retour", signup: "Crée ton compte", otp: "Vérifie ton email", forgot: "Mot de passe oublié", shop: "Nos produits" };
+
+  const screen = {
+    initial: reduce ? {opacity:0} : {opacity:0, y:40, filter:"blur(10px)"},
+    animate: {opacity:1, y:0, filter:"blur(0px)"},
+    exit: reduce ? {opacity:0} : {opacity:0, y:-25, filter:"blur(8px)"},
+    transition: {duration:.55, ease:EASE},
+  };
 
   return (
     <main className="page"><style>{css}</style>
       <div className="waves">
+        <div className="orb orb1" /><div className="orb orb2" />
         <div className="brand">🛍️ NovaMarket</div>
-        <h1>{titles[mode]}</h1>
+        <AnimatePresence mode="wait">
+          <motion.h1 key={mode}
+            initial={reduce ? {opacity:0} : {opacity:0, y:35, filter:"blur(12px)"}}
+            animate={{opacity:1, y:0, filter:"blur(0px)"}}
+            exit={{opacity:0, y:-20, filter:"blur(8px)"}}
+            transition={{duration:.6, ease:EASE}}>
+            {titles[mode]}
+          </motion.h1>
+        </AnimatePresence>
         <p>{user ? "Connecté : " + user.email : "Acheter et vendre partout dans le monde."}</p>
       </div>
 
-      <div className="sheet">
+      <motion.div className="sheet"
+        initial={reduce ? {opacity:0} : {opacity:0, y:70}}
+        animate={{opacity:1, y:0}}
+        transition={{duration:.9, ease:EASE}}>
         {msg && <p className="msg">{msg}</p>}
+
+        <AnimatePresence mode="wait">
+        <motion.div key={mode} {...screen}>
 
         {mode === "welcome" && <>
           <button className="btn" onClick={() => setMode("login")}>Se connecter</button>
@@ -136,37 +170,52 @@ export default function Home() {
           <h2>Produits</h2>
           {products.length === 0 && <p>Aucun produit publié pour le moment.</p>}
           {products.map((p, i) => (
-            <div key={p.id} className="card" style={{ animationDelay: `${i * 0.12}s` }}>
+            <motion.div key={p.id} className="card"
+              initial={reduce ? {opacity:0} : {opacity:0, y:60, scale:.94}}
+              whileInView={{opacity:1, y:0, scale:1}}
+              viewport={{once:true, amount:.1}}
+              whileHover={{y:-8, scale:1.02}}
+              transition={{duration:.8, delay:Math.min(i*.1,.5), ease:EASE}}>
               <h3>{p.name}</h3><p>{p.description}</p>
               <b>{p.price_cents / 100} {p.currency}</b><p>Stock : {p.stock}</p>
-            </div>
+            </motion.div>
           ))}
           {user
             ? <button className="btn light" onClick={logout}>Se déconnecter</button>
             : <p className="link" onClick={() => setMode("welcome")}>← Retour</p>}
         </>}
-      </div>
+
+        </motion.div>
+        </AnimatePresence>
+      </motion.div>
     </main>
   );
 }
 
 const css = `
-*{box-sizing:border-box}body{margin:0;font-family:sans-serif}
-@keyframes logoIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;overflow-x:hidden}
 @keyframes waveMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes slideUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbMove1{0%,100%{transform:translate(0,0)}33%{transform:translate(-35px,25px)}66%{transform:translate(20px,-15px)}}
+@keyframes orbMove2{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-20px)}66%{transform:translate(-15px,20px)}}
 .splash{height:100vh;background:linear-gradient(135deg,#2b3bff,#7b5cff);display:flex;align-items:center;justify-content:center}
-.logo{color:#fff;font-size:38px;font-weight:bold;animation:logoIn 1s ease both}
+.logo{color:#fff;font-size:38px;font-weight:bold}
 .page{min-height:100vh;background:#fff}
-.waves{color:#fff;padding:28px 22px 90px;background:linear-gradient(135deg,#0b0b5c,#2b3bff,#7b5cff,#ff7ad9,#6ee7ff);background-size:300% 300%;animation:waveMove 7s ease infinite;border-radius:0 0 45% 18%}
+.waves{position:relative;overflow:hidden;color:#fff;padding:28px 22px 90px;background:linear-gradient(135deg,#0b0b5c,#2b3bff,#7b5cff,#ff7ad9,#6ee7ff);background-size:300% 300%;animation:waveMove 7s ease infinite;border-radius:0 0 45% 18%}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none}
+.orb1{width:190px;height:190px;background:#ff7ad9;top:-60px;right:-30px;animation:orbMove1 12s ease-in-out infinite}
+.orb2{width:170px;height:170px;background:#6ee7ff;bottom:-40px;left:-40px;animation:orbMove2 15s ease-in-out infinite}
+.brand,.waves h1,.waves p{position:relative;z-index:2}
 .brand{font-weight:bold}.waves h1{font-size:36px;margin:32px 0 8px}
-.sheet{background:#fff;margin:-55px 16px 90px;padding:22px;border-radius:28px;box-shadow:0 15px 40px rgba(0,0,0,.15);animation:slideUp .7s ease both}
-.btn{width:100%;padding:16px;border:0;border-radius:14px;background:#2b3bff;color:#fff;font-size:17px;margin:8px 0;cursor:pointer}
+.sheet{background:#fff;margin:-55px 16px 90px;padding:22px;border-radius:28px;box-shadow:0 15px 40px rgba(0,0,0,.15);position:relative;z-index:3}
+.btn{width:100%;padding:16px;border:0;border-radius:14px;background:#2b3bff;color:#fff;font-size:17px;margin:8px 0;cursor:pointer;transition:transform .3s,box-shadow .3s,filter .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(43,59,255,.35);filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.6}.btn.light{background:#eef0ff;color:#2b3bff}
-.card{border:1px solid #eee;border-radius:16px;padding:16px;margin:12px 0;animation:slideUp .7s ease both}
-.form{animation:slideUp .5s ease both}
-input{width:100%;padding:15px;margin:8px 0;border:0;border-bottom:2px solid #e5e7ff;font-size:16px;outline:none}
+.card{border:1px solid #eee;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.form input{width:100%}
+input{width:100%;padding:15px;margin:8px 0;border:0;border-bottom:2px solid #e5e7ff;font-size:16px;outline:none;transition:border-color .3s}
 input:focus{border-color:#2b3bff}
 .link{text-align:center;color:#2b3bff;cursor:pointer;margin:14px 0}
 .msg{background:#eef0ff;color:#2b3bff;padding:12px;border-radius:12px;text-align:center}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 `;
