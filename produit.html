@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaMarket - Écouteurs Bluetooth</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{min-height:100vh;overflow-x:hidden;transition:background 1s cubic-bezier(.22,1,.36,1);color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;font-weight:800}
+.logo{font-size:20px;letter-spacing:2px}
+.retour{color:#fff;text-decoration:none;background:rgba(255,255,255,.18);padding:10px 16px;border-radius:30px;backdrop-filter:blur(8px)}
+main{max-width:1100px;margin:auto;padding:10px 22px 50px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.produit{text-align:center}
+.emoji{font-size:min(46vw,300px);line-height:1.15;filter:drop-shadow(0 35px 35px rgba(0,0,0,.35));transition:filter 1s}
+.emoji.tourne{animation:tourne .8s cubic-bezier(.22,1,.36,1)}
+@keyframes tourne{0%{transform:rotateY(90deg) scale(.8);opacity:0}100%{transform:rotateY(0) scale(1);opacity:1}}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin-bottom:10px}
+.couleur-nom{font-size:20px;opacity:.9;margin-bottom:18px}
+.prix{font-size:32px;font-weight:800;margin-bottom:26px}
+label{font-weight:700;display:block;margin-bottom:12px}
+.couleurs{display:flex;gap:14px;margin-bottom:28px}
+.rond{width:46px;height:46px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:.3s;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.rond:hover{transform:scale(1.15)}
+.rond.actif{border-color:#fff;transform:scale(1.2)}
+.tailles{display:flex;gap:10px;margin-bottom:30px}
+.taille{background:rgba(255,255,255,.18);border:2px solid transparent;color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;cursor:pointer;transition:.3s}
+.taille.actif{background:#fff;color:#17172e}
+.ajouter{width:100%;padding:19px;border:none;border-radius:18px;background:#17172e;color:#fff;font-size:18px;font-weight:800;cursor:pointer;transition:.3s;box-shadow:0 18px 35px rgba(0,0,0,.3)}
+.ajouter:active{transform:scale(.97)}
+.voile{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.4s;z-index:20}
+.voile.ouvert{opacity:1;pointer-events:auto}
+.panier{position:fixed;top:0;right:0;height:100%;width:min(88vw,380px);background:#fff;color:#17172e;z-index:30;transform:translateX(105%);transition:transform .6s cubic-bezier(.22,1,.36,1);padding:26px;display:flex;flex-direction:column}
+.panier.ouvert{transform:none}
+.panier h2{margin-bottom:22px}
+.ligne{display:flex;gap:16px;align-items:center;background:#f6f7fb;padding:16px;border-radius:18px}
+.ligne .mini{font-size:44px}
+.total{margin-top:auto;font-size:20px;font-weight:800;display:flex;justify-content:space-between;margin-bottom:16px}
+.commander{padding:17px;border:none;border-radius:16px;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.fermer{align-self:flex-end;background:#f1f1f6;border:none;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;margin-bottom:10px}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:5px}.emoji{font-size:52vw}}
+</style>
+</head>
+<body>
+<header>
+<a class="retour" href="/dashboard.html">← Retour</a>
+<div class="logo">NOVAMARKET</div>
+<div style="width:90px"></div>
+</header>
+
+<main>
+<section class="produit"><div class="emoji" id="emoji">🎧</div></section>
+
+<section>
+<h1>Écouteurs<br>Bluetooth Pro</h1>
+<p class="couleur-nom" id="nomCouleur">Violet Nova</p>
+<p class="prix" id="prix">8 500 FCFA</p>
+
+<label>Choisis ta couleur</label>
+<div class="couleurs" id="couleurs"></div>
+
+<label>Modèle</label>
+<div class="tailles" id="tailles">
+<button class="taille actif">Standard</button>
+<button class="taille">Pro</button>
+<button class="taille">Pro Max</button>
+</div>
+
+<button class="ajouter" id="ajouter">🛒 Ajouter au panier</button>
+</section>
+</main>
+
+<div class="voile" id="voile"></div>
+<aside class="panier" id="panier">
+<button class="fermer" id="fermer">✕</button>
+<h2>Ton panier</h2>
+<div class="ligne">
+<div class="mini">🎧</div>
+<div><b>Écouteurs Bluetooth Pro</b><br><span id="detail"></span></div>
+</div>
+<div class="total"><span>Total</span><span id="total"></span></div>
+<button class="commander">Commander</button>
+</aside>
+
+<script>
+var variantes=[
+{nom:"Violet Nova",fond:"linear-gradient(150deg,#7c3aed,#2e1065)",rond:"#7c3aed",teinte:0,prix:8500},
+{nom:"Bleu Glacier",fond:"linear-gradient(150deg,#38bdf8,#1e3a8a)",rond:"#38bdf8",teinte:60,prix:8500},
+{nom:"Vert Mousse",fond:"linear-gradient(150deg,#65a30d,#14532d)",rond:"#65a30d",teinte:120,prix:9000},
+{nom:"Orange Braise",fond:"linear-gradient(150deg,#f97316,#7c2d12)",rond:"#f97316",teinte:190,prix:9000},
+{nom:"Rose Bonbon",fond:"linear-gradient(150deg,#ec4899,#831843)",rond:"#ec4899",teinte:260,prix:9500},
+{nom:"Noir Onyx",fond:"linear-gradient(150deg,#3f3f46,#09090b)",rond:"#27272a",teinte:0,prix:10500}
+];
+var actuel=0, modele="Standard";
+var emoji=document.getElementById("emoji");
+
+function fmt(n){return n.toLocaleString("fr-FR")+" FCFA";}
+
+function choisir(i){
+  actuel=i;
+  var v=variantes[i];
+  document.body.style.background=v.fond;
+  document.getElementById("nomCouleur").textContent=v.nom;
+  document.getElementById("prix").textContent=fmt(v.prix);
+  emoji.style.filter="drop-shadow(0 35px 35px rgba(0,0,0,.35)) hue-rotate("+v.teinte+"deg)";
+  emoji.classList.remove("tourne");
+  void emoji.offsetWidth;
+  emoji.classList.add("tourne");
+  document.querySelectorAll(".rond").forEach(function(r,j){
+    r.classList.toggle("actif",j===i);
+  });
+}
+
+variantes.forEach(function(v,i){
+  var b=document.createElement("button");
+  b.className="rond";
+  b.style.background=v.rond;
+  b.setAttribute("aria-label",v.nom);
+  b.onclick=function(){choisir(i);};
+  document.getElementById("couleurs").appendChild(b);
+});
+
+document.getElementById("tailles").addEventListener("click",function(e){
+  if(!e.target.classList.contains("taille"))return;
+  document.querySelectorAll(".taille").forEach(function(t){t.classList.remove("actif");});
+  e.target.classList.add("actif");
+  modele=e.target.textContent;
+});
+
+var panier=document.getElementById("panier"), voile=document.getElementById("voile");
+function ouvrir(o){
+  panier.classList.toggle("ouvert",o);
+  voile.classList.toggle("ouvert",o);
+}
+document.getElementById("ajouter").onclick=function(){
+  var v=variantes[actuel];
+  document.getElementById("detail").textContent=v.nom+" · "+modele;
+  document.getElementById("total").textContent=fmt(v.prix);
+  ouvrir(true);
+};
+document.getElementById("fermer").onclick=function(){ouvrir(false);};
+voile.onclick=function(){ouvrir(false);};
+
+var debutX=null;
+document.addEventListener("touchstart",function(e){debutX=e.touches[0].clientX;});
+document.addEventListener("touchend",function(e){
+  if(debutX===null)return;
+  var dx=e.changedTouches[0].clientX-debutX;
+  if(Math.abs(dx)>60){
+    var sens=dx<0?1:-1;
+    choisir((actuel+sens+variantes.length)%variantes.length);
+  }
+  debutX=null;
+});
+
+choisir(0);
+</script>
+</body></html>
